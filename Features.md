@@ -16,7 +16,7 @@
 - Users should be able to delete products.
 -Users should be able to mark products as a favorite.
 
-# Shop
+# Shops
 - Users should be able to view all products for a shop.
 - Users should be able to add products to their shop.
 - Users should be able to update products on their shop.
