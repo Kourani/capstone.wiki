@@ -1,25 +1,26 @@
 
 # Comments
-- Users should be able to view all comments on a business.
-- Users should be able to create a comment for a business.
-- Users should be able to update their comment for a business.
-- Users should be able to delete their comment from a business.
+- Users should be able to view all comments on a shop.
+- Users should be able to create a comment for a shop.
+- Users should be able to update their comment for a shop.
+- Users should be able to delete their comment for a shop.
 - Users should be able to view all comments on a product.
 - Users should be able to create a comment for a product.
 - Users should be able to update their comment for a product.
-- Users should be able to delete their comment from a product.
+- Users should be able to delete their comment for a product.
 
 # Products
 - Users should be able to view all products.
 - Users should be able to add products.
 - Users should be able to update products.
 - Users should be able to delete products.
+-Users should be able to mark products as a favorite.
 
-# Business
-- Users should be able to view all products for a business.
-- Users should be able to add products to their business.
-- Users should be able to update products on their business.
-- Users should be able to delete products from their business.
+# Shop
+- Users should be able to view all products for a shop.
+- Users should be able to add products to their shop.
+- Users should be able to update products on their shop.
+- Users should be able to delete products from their shop.
 
 
 # Bonus Features
@@ -30,7 +31,7 @@
 * Users should be able to preform a "transaction" to complete their purchase.
 
 ## Search 
-* Users should be able to search for a business.
+* Users should be able to search for a shop.
 * Users should be able to view the results of their search.
 
 ## Past Order/Reorder
