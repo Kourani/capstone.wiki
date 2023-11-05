@@ -16,4 +16,8 @@ Products
 * As a logged in User I should be able to add products to cart
 * As a guest I should be able to see all the products offered
 
+Favorites 
+* As a logged in User I should be able to see all shops I have marked as a favorite 
+* As a logged in User I should be able to see all products I have marked as a favorite 
+
 
