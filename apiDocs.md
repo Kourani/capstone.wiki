@@ -1,3 +1,4 @@
+
 ## API Documentation
 
 ## USER AUTHENTICATION/AUTHORIZATION
@@ -189,16 +190,16 @@ user's information.
     }
     ```
 
-## Businesses
+## Shops
 
-### Get all Business
+### Get all Shop
 
-Returns all the Businesses
+Returns all the Shops
 
 * Require Authentication: false
 * Request
   * Method: GET
-  * URL:/api/business
+  * URL:/api/Shop
   * Body: none
 
 * Successful Response
@@ -209,7 +210,7 @@ Returns all the Businesses
 
     ```json
     {
-      "Business ": [
+      "Shop ": [
         {
           "id": 1,
           "ownerId": 1,
@@ -226,14 +227,14 @@ Returns all the Businesses
     }
     ```
 
-### Get all businesses owned by the Current User
+### Get all Shops owned by the Current User
 
-Returns all the businesses owned (created) by the current user.
+Returns all the Shops owned (created) by the current user.
 
 * Require Authentication: true
 * Request
   * Method: GET
-  * URL: /api/users/me/business
+  * URL: /api/users/me/Shop
   * Body: none
 
 * Successful Response
@@ -244,7 +245,7 @@ Returns all the businesses owned (created) by the current user.
 
     ```json
     {
-      "Business": [
+      "Shop": [
         {
           "id": 1,
           "ownerId": 1,
@@ -261,14 +262,14 @@ Returns all the businesses owned (created) by the current user.
     }
     ```
 
-### Get details of a business from an id
+### Get details of a Shop from an id
 
-Returns the details of a business specified by its id.
+Returns the details of a Shop specified by its id.
 
 * Require Authentication: false
 * Request
   * Method: GET
-  * URL: /api/business/:businessId
+  * URL: /api/Shop/:ShopId
   * Body: none
 
 * Successful Response
@@ -293,7 +294,7 @@ Returns the details of a business specified by its id.
       "Products": [
         {
           "id": 1,
-          "BusinessId": 1
+          "ShopId": 1
           "name": "Swiss"
           "description": "Sweet, kind left unfed gets very angry"
           "price": 500
@@ -302,7 +303,7 @@ Returns the details of a business specified by its id.
         },
         {
           "id": 2,
-          "BusinessId": 1,
+          "ShopId": 1,
           "name": "Emi",
           "description": "The most fluffiest cat",
           "price": 1000,
@@ -313,7 +314,7 @@ Returns the details of a business specified by its id.
     }
     ```
 
-* Error response: Couldn't find a business with the specified id
+* Error response: Couldn't find a Shop with the specified id
   * Status Code: 404
   * Headers:
     * Content-Type: application/json
@@ -321,18 +322,18 @@ Returns the details of a business specified by its id.
 
     ```json
     {
-     "message": "Business couldn't be found"
+     "message": "Shop couldn't be found"
     }
     ```
 
-### Create a Business
+### Create a Shop
 
-Creates and returns a new business.
+Creates and returns a new Shop.
 
 * Require Authentication: true
 * Request
   * Method: POST
-  * URL: /api/business
+  * URL: /api/Shop
   * Headers:
     * Content-Type: application/json
   * Body:
@@ -387,15 +388,15 @@ Creates and returns a new business.
     }
     ```
 
-### Edit a Business
+### Edit a Shop
 
-Updates and returns an existing Business.
+Updates and returns an existing Shop.
 
 * Require Authentication: true
-* Require proper authorization: Business must belong to the current user
+* Require proper authorization: Shop must belong to the current user
 * Request
   * Method: PUT  --- updates the entire resource
-  * URL: /api/business/:businessId
+  * URL: /api/Shop/:ShopId
   * Headers:
     * Content-Type: application/json
   * Body:
@@ -450,7 +451,7 @@ Updates and returns an existing Business.
     }
     ```
 
-* Error response: Couldn't find a business with the specified id
+* Error response: Couldn't find a Shop with the specified id
   * Status Code: 404
   * Headers:
     * Content-Type: application/json
@@ -458,19 +459,19 @@ Updates and returns an existing Business.
 
     ```json
     {
-     "message": "Business couldn't be found"
+     "message": "Shop couldn't be found"
     }
     ```
 
-### Delete a Business
+### Delete a Shop
 
-Deletes an existing business.
+Deletes an existing Shop.
 
 * Require Authentication: true
-* Require proper authorization: Business must belong to the current user
+* Require proper authorization: Shop must belong to the current user
 * Request
   * Method: DELETE
-  * URL: /api/business/:businessId
+  * URL: /api/Shop/:ShopId
   * Body: none
 
 * Successful Response
@@ -485,7 +486,7 @@ Deletes an existing business.
     }
     ```
 
-* Error response: Couldn't find a Business with the specified id
+* Error response: Couldn't find a Shop with the specified id
   * Status Code: 404
   * Headers:
     * Content-Type: application/json
@@ -493,21 +494,21 @@ Deletes an existing business.
 
     ```json
     {
-     "message": "Business couldn't be found"
+     "message": "Shop couldn't be found"
     }
     ```
 
 ##COMMENTS
 
 
-### Get all Comments by a business's id
+### Get all Comments by a Shop's id
 
-Returns all the comments that belong to a business specified by id.
+Returns all the comments that belong to a Shop specified by id.
 
 * Require Authentication: false
 * Request
   * Method: GET
-  * URL: /api/businesses/:businessId/comments
+  * URL: /api/Shops/:ShopId/comments
   * Body: none
 
 * Successful Response
@@ -522,7 +523,7 @@ Returns all the comments that belong to a business specified by id.
          {
           "id": 1,
           "userId": 1,
-          "businessId": 1,
+          "ShopId": 1,
           "comment": "The best fries around!",
           "rating": 5,
           "createdAt" 2021-11-19,
@@ -536,7 +537,7 @@ Returns all the comments that belong to a business specified by id.
     }
     ```
 
-* Error response: Couldn't find a Business with the specified id
+* Error response: Couldn't find a Shop with the specified id
   * Status Code: 404
   * Headers:
     * Content-Type: application/json
@@ -544,18 +545,18 @@ Returns all the comments that belong to a business specified by id.
 
     ```json
     {
-      "message": "Business couldn't be found",
+      "message": "Shop couldn't be found",
     }
     ```
 
-### Create a Comment for a Business based on the Business's id
+### Create a Comment for a Shop based on the Shop's id
 
-Create and return a new comment for a Business specified by id.
+Create and return a new comment for a Shop specified by id.
 
 * Require Authentication: true
 * Request
   * Method: POST
-  * URL: api/Business/:businessId/comments
+  * URL: api/Shop/:ShopId/comments
   * Headers:
     * Content-Type: application/json
   * Body:
@@ -577,7 +578,7 @@ Create and return a new comment for a Business specified by id.
     {
       "id": 1,
       "userId": 1,
-      "businessId": 1,
+      "ShopId": 1,
       "comment": "The swiss cat",
       "rating": 5,
       "createdAt": 2021-11-11
@@ -599,7 +600,7 @@ Create and return a new comment for a Business specified by id.
     }
     ```
 
-* Error response: Couldn't find a Business with the specified id
+* Error response: Couldn't find a Shop with the specified id
   * Status Code: 404
   * Headers:
     * Content-Type: application/json
@@ -607,11 +608,11 @@ Create and return a new comment for a Business specified by id.
 
     ```json
     {
-      "message": "Business couldn't be found",
+      "message": "Shop couldn't be found",
     }
     ```
 
-* Error response: Comment from the current user already exists for the Business
+* Error response: Comment from the current user already exists for the Shop
   * Status Code: 403
   * Headers:
     * Content-Type: application/json
@@ -619,13 +620,13 @@ Create and return a new comment for a Business specified by id.
 
     ```json
     {
-      "message": "User already has a comment for this business",
+      "message": "User already has a comment for this Shop",
     }
     ```
 
-### Update Comment for a Business based on the Business's id
+### Update Comment for a Shop based on the Shop's id
 
-Update and return a comment for a Business specified by id.
+Update and return a comment for a Shop specified by id.
 
 * Require Authentication: true
 * Request
@@ -652,7 +653,7 @@ Update and return a comment for a Business specified by id.
     {
       "id": 1,
       "userId": 1,
-      "businessId": 1,
+      "ShopId": 1,
       "comment": "The McChicken I ordered really hit the spot",
       "rating": 5,
       "createdAt": 2021-11-11
@@ -711,12 +712,12 @@ Delete an existing comment.
 
 ## PRODUCTS
 
-### Get all Products for a Business by businessId
+### Get all Products for a Shop by ShopId
 
 * Require Authentication: false
 * Request
   * Method: GET
-  * URL:/api/business/:businessId/products
+  * URL:/api/Shop/:ShopId/products
   * Body: none
 
 * Successful Response
@@ -729,14 +730,14 @@ Delete an existing comment.
     "Products": [
         {
           "id": 1,
-          "businessId": 1,
+          "ShopId": 1,
           "name": "swiss",
           "price": 3.20,
           "imageUrl": "https://s7d1.scene7.com/is/image/mcdonalds/DC_202006_0003_Cheeseburger_StraightBun_832x472:product-header-desktop?wid=830&hei=458&dpr=off"
         },
         {
           "id": 2,
-          "businessId": 1,
+          "ShopId": 1,
           "name": "World Famous Fries",
           "imageUrl": "https://s7d1.scene7.com/is/image/mcdonalds/DC_202002_8932_MediumFries_832x472:product-header-desktop?wid=830&hei=458&dpr=off"
         }
@@ -762,7 +763,7 @@ Returns the details of a product specified by its id.
     ```json
      {
       "id": 1,
-      "businessId": 1,
+      "ShopId": 1,
       "name": "McChicken",
       "imageUrl": "https://s7d1.scene7.com/is/image/mcdonalds/DC_201909_4314_McChicken_832x472:product-header-desktop?wid=830&hei=458&dpr=off"
     }
@@ -780,12 +781,12 @@ Returns the details of a product specified by its id.
     }
     ```
 
-### Create a product for a Business based on Business Id
+### Create a product for a Shop based on Shop Id
 
 * Require Authentication: true
 * Request
   * Method: POST
-  * URL: /api/business/:businessId/products
+  * URL: /api/Shop/:ShopId/products
   * Headers:
     * Content-Type: application/json
   * Body:
@@ -807,7 +808,7 @@ Returns the details of a product specified by its id.
     ```json
     {
       "id": 1,
-      "businessId": 1,
+      "ShopId": 1,
       "name": "McChicken",
       "description": "Savor the satisfying crunch of our juicy chicken patty, topped with shredded lettuce and just the right amount of creamy 
        mayonnaise, all served on a perfectly toasted bun.",
@@ -833,7 +834,7 @@ Returns the details of a product specified by its id.
     }
     ```
 
-* Error response: Couldn't find a Business with the specified id
+* Error response: Couldn't find a Shop with the specified id
   * Status Code: 404
   * Headers:
     * Content-Type: application/json
@@ -841,7 +842,7 @@ Returns the details of a product specified by its id.
 
     ```json
     {
-      "message": "Business couldn't be found"
+      "message": "Shop couldn't be found"
     }
     ```
 
@@ -871,7 +872,7 @@ Returns the details of a product specified by its id.
     ```json
     {
       "id": 1,
-      "businessId": 1,
+      "ShopId": 1,
       "name": "McChicken",
       "description": "Savor the satisfying crunch of our juicy chicken patty, topped with shredded lettuce and just the right amount of creamy 
        mayonnaise, all served on a perfectly toasted bun.",
